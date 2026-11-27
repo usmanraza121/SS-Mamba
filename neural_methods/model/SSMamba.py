@@ -900,7 +900,7 @@ class SSMamba(nn.Module):
         self.ConvBlockLast= nn.Conv1d(128, 1, kernel_size=1,stride=1, padding=0) # change 128 to 64
 
         self.upsample = nn.Upsample(scale_factor=2)
-        self.opt = False # True
+        self.opt = True # True
 
         # init
         self.apply(segm_init_weights)

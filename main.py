@@ -50,7 +50,7 @@ def seed_worker(worker_id):
 def add_args(parser):
     """Adds arguments for parser."""
     parser.add_argument('--config_file', required=False,
-                        default="configs/train_configs/intra/1PURE_SSMamba.yaml", type=str, help="The name of the model.")
+                        default="configs/train_configs/intra/2UBFC-rPPG_SSMamba.yaml", type=str, help="The name of the model.")
     return parser
 
 
@@ -147,7 +147,7 @@ class Tee(object):
 
 if __name__ == "__main__":
     #os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3,4,5,6,7"
-    os.environ['CUDA_VISIBLE_DEVICES'] = '1'
+    os.environ['CUDA_VISIBLE_DEVICES'] = '2'
     # parse arguments.
     global logger
     parser = argparse.ArgumentParser()
