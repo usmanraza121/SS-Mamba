@@ -50,7 +50,7 @@ def seed_worker(worker_id):
 def add_args(parser):
     """Adds arguments for parser."""
     parser.add_argument('--config_file', required=False,
-                        default="configs/train_configs/intra/2UBFC-rPPG_SSMamba.yaml", type=str, help="The name of the model.")
+                        default="configs/train_configs/cross/UBFC-rPPG_PURE_SSMamba.yaml", type=str, help="The name of the model.")
     return parser
 
 
@@ -116,10 +116,10 @@ def unsupervised_method_inference(config, data_loader):
             unsupervised_predict(config, data_loader, "PBV")
         else:
             raise ValueError("Not supported unsupervised method!")
-def setup_run_dir(base_dir, model_name):
+def setup_run_dir(base_dir, model_name, config_name):
         """Create a unique run directory for this training session."""
         current_time = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-        run_dir = os.path.join(base_dir, f"{model_name}_{current_time}")
+        run_dir = os.path.join(base_dir, f"{model_name}_{current_time}_{config_name}")
         os.makedirs(run_dir, exist_ok=True)
         checkpoint_dir = os.path.join(run_dir, "checkpoints")
         os.makedirs(checkpoint_dir, exist_ok=True)
@@ -147,7 +147,7 @@ class Tee(object):
 
 if __name__ == "__main__":
     #os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,3,4,5,6,7"
-    os.environ['CUDA_VISIBLE_DEVICES'] = '2'
+    # os.environ['CUDA_VISIBLE_DEVICES'] = '6'
     # parse arguments.
     global logger
     parser = argparse.ArgumentParser()
@@ -158,7 +158,8 @@ if __name__ == "__main__":
     
     
     config = get_config(args)
-    run_dir, checkpoint_dir, log_file = setup_run_dir('runs', config.MODEL.NAME)
+    # run_dir, checkpoint_dir, log_file = setup_run_dir('runs', config.MODEL.NAME)
+    run_dir, checkpoint_dir, log_file = setup_run_dir('runs', config.MODEL.NAME, config.TRAIN.MODEL_FILE_NAME)
 
     config.defrost()
     config.LOG.PATH = run_dir  # Update config with the new run directory
@@ -174,7 +175,9 @@ if __name__ == "__main__":
     # configurations.
     # config = get_config(args)
     print('------------Model training --------------------------')
-    print('======= intra dataset PURE_PURE =========== \n\n')
+    # print('======= Cross MMPD_UBFC-rPPG_SSMamba =========== \n\n')
+    # print model training information
+    print(f'------------Config{config.TRAIN.MODEL_FILE_NAME}----------------')
     print('Configuration:')
     print(config, end='\n\n')
     
