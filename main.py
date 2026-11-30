@@ -177,7 +177,7 @@ if __name__ == "__main__":
     print('------------Model training --------------------------')
     # print('======= Cross MMPD_UBFC-rPPG_SSMamba =========== \n\n')
     # print model training information
-    print(f'------------Config{config.TRAIN.MODEL_FILE_NAME}----------------')
+    print(f'------------Config:{config.TRAIN.MODEL_FILE_NAME}----------------')
     print('Configuration:')
     print(config, end='\n\n')
     

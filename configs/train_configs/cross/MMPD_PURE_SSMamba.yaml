@@ -1,10 +1,10 @@
 BASE: ['']
-TOOLBOX_MODE: "only_test"      # "train_and_test"  or "only_test"
+TOOLBOX_MODE: "train_and_test"      # "train_and_test"  or "only_test"
 TRAIN:
   BATCH_SIZE: 16
   EPOCHS: 30
   LR: 3e-4
-  MODEL_FILE_NAME: MMPD_PURE_SSMamba
+  MODEL_FILE_NAME: MMPD_PURE
   AUG: 0
   DATA:
     INFO:
@@ -21,8 +21,8 @@ TRAIN:
     DO_PREPROCESS: False             # if first time, should be true
     DATA_FORMAT: NDCHW
     DATA_PATH: "/storage/datasets_kib/with_special_permission/MMPD"   # Raw dataset path, need to be updated
-    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train" # Processed dataset save path, need to be updated
-    EXP_DATA_NAME: ""
+    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_review/MMPD_train" # Processed dataset save path, need to be updated
+    EXP_DATA_NAME: "MMPD"
     BEGIN: 0.0
     END: 0.8
     PREPROCESS:
@@ -57,8 +57,8 @@ VALID:
     DO_PREPROCESS: False              # if first time, should be true
     DATA_FORMAT: NDCHW
     DATA_PATH: "/storage/datasets_kib/with_special_permission/MMPD"   # Raw dataset path, need to be updated
-    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train" # Processed dataset save path, need to be updated
-    EXP_DATA_NAME: ""
+    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_review/MMPD_train" # Processed dataset save path, need to be updated
+    EXP_DATA_NAME: "MMPD"
     BEGIN: 0.8
     END: 1.0
     PREPROCESS:
@@ -86,8 +86,8 @@ TEST:
     DO_PREPROCESS: False                 # if first time, should be true
     DATA_FORMAT: NDCHW
     DATA_PATH: "/storage/datasets_kib/with_special_permission/PURE"          # Raw dataset path, need to be updated
-    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_cross/PURE_test"     # Processed dataset save path, need to be updated
-    EXP_DATA_NAME: ""
+    CACHED_PATH: "/raid/muhammadu/pre_proc_datasets/Mamba_review/PURE_test"     # Processed dataset save path, need to be updated
+    EXP_DATA_NAME: "PURE"
     BEGIN: 0.0
     END: 1.0
     PREPROCESS :
@@ -120,5 +120,5 @@ INFERENCE:
   EVALUATION_WINDOW:
     USE_SMALLER_WINDOW: False        # Change this if you'd like an evaluation window smaller than the test video length
     WINDOW_SIZE: 10        # In seconds
-  MODEL_PATH:   "pretrained/MMPD_PURE_SSMamba_Epoch22.pth"
+  MODEL_PATH:   ""
                   
