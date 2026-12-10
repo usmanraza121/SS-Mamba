@@ -1,0 +1,383 @@
+------------Model training --------------------------
+======= intra dataset PURE_PURE =========== 
+
+
+Configuration:
+BASE: ['']
+DEVICE: cuda:0
+INFERENCE:
+  BATCH_SIZE: 16
+  EVALUATION_METHOD: FFT
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: runs/SSMamba_20260115_090849/checkpoints/MMPD_PURE_SSMamba_Epoch22.pth
+LOG:
+  PATH: runs/SSMamba_20260820_163339
+MODEL:
+  BIGSMALL:
+    FRAME_DEPTH: 3
+  DROP_RATE: 0.2
+  EFFICIENTPHYS:
+    FRAME_DEPTH: 10
+  MODEL_DIR: runs/SSMamba_20260820_163339/checkpoints
+  NAME: SSMamba
+  PHYSFORMER:
+    DIM: 96
+    FF_DIM: 144
+    NUM_HEADS: 4
+    NUM_LAYERS: 12
+    PATCH_SIZE: 4
+    THETA: 0.7
+  PHYSNET:
+    FRAME_NUM: 160
+  RESUME: 
+  TSCAN:
+    FRAME_DEPTH: 10
+NUM_OF_GPU_TRAIN: 1
+TEST:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/PURE_test/PURE_SizeW128_SizeH128_ClipLength160_DataTypeDiffNormalized_Standardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    DATASET: PURE
+    DATA_FORMAT: NDCHW
+    DATA_PATH: /storage/datasets_kib/with_special_permission/PURE
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: PURE_SizeW128_SizeH128_ClipLength160_DataTypeDiffNormalized_Standardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    FILE_LIST_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/PURE_test/DataFileLists/PURE_SizeW128_SizeH128_ClipLength160_DataTypeDiffNormalized_Standardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_0.0_1.0.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 160
+      CROP_FACE:
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['DiffNormalized', 'Standardized']
+      DO_CHUNK: True
+      LABEL_TYPE: DiffNormalized
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR']
+  OUTPUT_SAVE_DIR: 
+  USE_LAST_EPOCH: False
+TOOLBOX_MODE: only_test
+TRAIN:
+  AUG: 0
+  BATCH_SIZE: 16
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train/MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    DATASET: MMPD
+    DATA_FORMAT: NDCHW
+    DATA_PATH: /storage/datasets_kib/with_special_permission/MMPD
+    DO_PREPROCESS: False
+    END: 0.8
+    EXP_DATA_NAME: MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    FILE_LIST_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train/DataFileLists/MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_0.0_0.8.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [1, 2]
+      GENDER: [1, 2]
+      GLASSER: [1, 2]
+      HAIR_COVER: [1, 2]
+      LIGHT: [1, 2, 3, 4]
+      MAKEUP: [1, 2]
+      MOTION: [1, 2, 3, 4]
+      SKIN_COLOR: [3, 4, 5, 6]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 160
+      CROP_FACE:
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['Standardized']
+      DO_CHUNK: True
+      LABEL_TYPE: Standardized
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+  EPOCHS: 30
+  LR: 0.0003
+  MODEL_FILE_NAME: MMPD_PURE_SSMamba
+  OPTIMIZER:
+    BETAS: (0.9, 0.999)
+    EPS: 0.0001
+    MOMENTUM: 0.9
+UNSUPERVISED:
+  DATA:
+    BEGIN: 0.0
+    CACHED_PATH: PreprocessedData/_SizeW128_SizeH128_ClipLength160_DataType_DataAugNone_LabelType_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    DATASET: 
+    DATA_FORMAT: NDCHW
+    DATA_PATH: 
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: _SizeW128_SizeH128_ClipLength160_DataType_DataAugNone_LabelType_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised
+    FILE_LIST_PATH: PreprocessedData/DataFileLists/_SizeW128_SizeH128_ClipLength160_DataType_DataAugNone_LabelType_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_unsupervised_0.0_1.0.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 0
+    INFO:
+      EXERCISE: [True]
+      GENDER: ['']
+      GLASSER: [True]
+      HAIR_COVER: [True]
+      LIGHT: ['']
+      MAKEUP: [True]
+      MOTION: ['']
+      SKIN_COLOR: [1]
+    PREPROCESS:
+      CHUNK_LENGTH: 160
+      CROP_FACE:
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['']
+      DO_CHUNK: True
+      LABEL_TYPE: 
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+  METHOD: []
+  METRICS: []
+VALID:
+  DATA:
+    BEGIN: 0.8
+    CACHED_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train/MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    DATASET: MMPD
+    DATA_FORMAT: NDCHW
+    DATA_PATH: /storage/datasets_kib/with_special_permission/MMPD
+    DO_PREPROCESS: False
+    END: 1.0
+    EXP_DATA_NAME: MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+    FILE_LIST_PATH: /raid/muhammadu/pre_proc_datasets/Mamba_cross/MMPD_train/DataFileLists/MMPD_SizeW128_SizeH128_ClipLength160_DataTypeStandardized_DataAugNone_LabelTypeStandardized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_0.8_1.0.csv
+    FILTERING:
+      EXCLUSION_LIST: ['']
+      SELECT_TASKS: False
+      TASK_LIST: ['']
+      USE_EXCLUSION_LIST: False
+    FOLD:
+      FOLD_NAME: 
+      FOLD_PATH: 
+    FS: 30
+    INFO:
+      EXERCISE: [1, 2]
+      GENDER: [1, 2]
+      GLASSER: [1, 2]
+      HAIR_COVER: [1, 2]
+      LIGHT: [1, 2, 3, 4]
+      MAKEUP: [1, 2]
+      MOTION: [1, 2, 3, 4]
+      SKIN_COLOR: [3, 4, 5, 6]
+    PREPROCESS:
+      BIGSMALL:
+        BIG_DATA_TYPE: ['']
+        RESIZE:
+          BIG_H: 144
+          BIG_W: 144
+          SMALL_H: 9
+          SMALL_W: 9
+        SMALL_DATA_TYPE: ['']
+      CHUNK_LENGTH: 160
+      CROP_FACE:
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 30
+          USE_MEDIAN_FACE_BOX: False
+        DO_CROP_FACE: True
+        LARGE_BOX_COEF: 1.5
+        USE_LARGE_FACE_BOX: True
+      DATA_AUG: ['None']
+      DATA_TYPE: ['Standardized']
+      DO_CHUNK: True
+      LABEL_TYPE: Standardized
+      RESIZE:
+        H: 128
+        W: 128
+      USE_PSUEDO_PPG_LABEL: False
+
+Cached Data Path /raid/muhammadu/pre_proc_datasets/Mamba_cross/PURE_test/PURE_SizeW128_SizeH128_ClipLength160_DataTypeDiffNormalized_Standardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse
+
+File List Path /raid/muhammadu/pre_proc_datasets/Mamba_cross/PURE_test/DataFileLists/PURE_SizeW128_SizeH128_ClipLength160_DataTypeDiffNormalized_Standardized_DataAugNone_LabelTypeDiffNormalized_Crop_faceTrue_Large_boxTrue_Large_size1.5_Dyamic_DetFalse_det_len30_Median_face_boxFalse_0.0_1.0.csv
+ test Preprocessed Dataset Length: 750
+
+
+===Testing===
+Testing uses pretrained model!
+/home/muhammadu/SS_Mamba/ss-mamba/neural_methods/model/SSMamba.py:557: UserWarning: Casting complex values to real discards the imaginary part (Triggered internally at /opt/conda/conda-bld/pytorch_1678402412426/work/aten/src/ATen/native/Copy.cpp:276.)
+  x = x.to(torch.float32)
+ 
+
+  0%|                                                    | 0/59 [00:00<?, ?it/s]
+  2%|7                                           | 1/59 [00:02<02:31,  2.62s/it]
+  3%|#4                                          | 2/59 [00:03<01:31,  1.60s/it]
+  5%|##2                                         | 3/59 [00:04<01:17,  1.39s/it]
+  7%|##9                                         | 4/59 [00:05<01:07,  1.22s/it]
+  8%|###7                                        | 5/59 [00:06<00:59,  1.10s/it]
+ 10%|####4                                       | 6/59 [00:07<00:54,  1.03s/it]
+ 12%|#####2                                      | 7/59 [00:08<00:51,  1.01it/s]
+ 14%|#####9                                      | 8/59 [00:09<00:48,  1.05it/s]
+ 15%|######7                                     | 9/59 [00:10<00:51,  1.03s/it]
+ 17%|#######2                                   | 10/59 [00:11<00:53,  1.08s/it]
+ 19%|########                                   | 11/59 [00:12<00:48,  1.01s/it]
+ 20%|########7                                  | 12/59 [00:13<00:45,  1.04it/s]
+ 22%|#########4                                 | 13/59 [00:14<00:42,  1.07it/s]
+ 24%|##########2                                | 14/59 [00:14<00:40,  1.10it/s]
+ 25%|##########9                                | 15/59 [00:15<00:40,  1.08it/s]
+ 27%|###########6                               | 16/59 [00:16<00:40,  1.06it/s]
+ 29%|############3                              | 17/59 [00:17<00:38,  1.09it/s]
+ 31%|#############1                             | 18/59 [00:18<00:36,  1.12it/s]
+ 32%|#############8                             | 19/59 [00:19<00:35,  1.13it/s]
+ 34%|##############5                            | 20/59 [00:20<00:34,  1.14it/s]
+ 36%|###############3                           | 21/59 [00:21<00:34,  1.10it/s]
+ 37%|################                           | 22/59 [00:22<00:35,  1.04it/s]
+ 39%|################7                          | 23/59 [00:23<00:33,  1.07it/s]
+ 41%|#################4                         | 24/59 [00:24<00:31,  1.10it/s]
+ 42%|##################2                        | 25/59 [00:24<00:30,  1.12it/s]
+ 44%|##################9                        | 26/59 [00:25<00:29,  1.13it/s]
+ 46%|###################6                       | 27/59 [00:26<00:30,  1.05it/s]
+ 47%|####################4                      | 28/59 [00:28<00:30,  1.01it/s]
+ 49%|#####################1                     | 29/59 [00:28<00:28,  1.05it/s]
+ 51%|#####################8                     | 30/59 [00:29<00:26,  1.08it/s]
+ 53%|######################5                    | 31/59 [00:30<00:25,  1.11it/s]
+ 54%|#######################3                   | 32/59 [00:31<00:24,  1.12it/s]
+ 56%|########################                   | 33/59 [00:32<00:24,  1.05it/s]
+ 58%|########################7                  | 34/59 [00:33<00:24,  1.03it/s]
+ 59%|#########################5                 | 35/59 [00:34<00:20,  1.15it/s]
+ 61%|##########################2                | 36/59 [00:34<00:17,  1.28it/s]
+ 63%|##########################9                | 37/59 [00:35<00:15,  1.40it/s]
+ 64%|###########################6               | 38/59 [00:36<00:15,  1.35it/s]
+ 66%|############################4              | 39/59 [00:36<00:15,  1.33it/s]
+ 68%|#############################1             | 40/59 [00:37<00:13,  1.43it/s]
+ 69%|#############################8             | 41/59 [00:38<00:11,  1.51it/s]
+ 71%|##############################6            | 42/59 [00:38<00:10,  1.57it/s]
+ 73%|###############################3           | 43/59 [00:39<00:10,  1.55it/s]
+ 75%|################################           | 44/59 [00:40<00:10,  1.45it/s]
+ 76%|################################7          | 45/59 [00:40<00:10,  1.39it/s]
+ 78%|#################################5         | 46/59 [00:41<00:08,  1.48it/s]
+ 80%|##################################2        | 47/59 [00:42<00:07,  1.56it/s]
+ 81%|##################################9        | 48/59 [00:42<00:06,  1.61it/s]
+ 83%|###################################7       | 49/59 [00:43<00:06,  1.65it/s]
+ 85%|####################################4      | 50/59 [00:43<00:05,  1.52it/s]
+ 86%|#####################################1     | 51/59 [00:44<00:05,  1.43it/s]
+ 88%|#####################################8     | 52/59 [00:45<00:04,  1.52it/s]
+ 90%|######################################6    | 53/59 [00:45<00:03,  1.58it/s]
+ 92%|#######################################3   | 54/59 [00:46<00:03,  1.49it/s]
+ 93%|########################################   | 55/59 [00:47<00:02,  1.37it/s]
+ 95%|########################################8  | 56/59 [00:48<00:02,  1.19it/s]
+ 97%|#########################################5 | 57/59 [00:49<00:01,  1.06it/s]
+ 98%|##########################################2| 58/59 [00:50<00:00,  1.20it/s]
+100%|###########################################| 59/59 [00:50<00:00,  1.32it/s]
+100%|###########################################| 59/59 [00:50<00:00,  1.16it/s]
+gt_hr_peak_all:[ 82.08820882 100.450045    71.82718272  73.98739874  73.98739874
+  78.30783078  68.58685869  73.98739874  76.68766877  73.98739874
+  70.2070207   69.6669667   69.6669667   79.9279928   71.82718272
+  72.90729073  74.52745275  70.2070207   52.92529253  56.70567057
+  57.24572457  55.62556256  55.62556256  57.78577858  59.9459946
+  65.34653465  69.12691269  71.28712871  66.42664266  64.26642664
+  45.90459046  54.00540054  50.2250225   52.92529253  49.14491449
+  50.76507651  64.80648065  69.12691269  72.36723672  66.96669667
+  68.04680468 124.75247525 134.47344734 125.83258326 124.75247525
+ 131.77317732 131.23312331  46.44464446  59.9459946   49.14491449
+  50.2250225   51.30513051  54.00540054  45.36453645  52.92529253
+  47.52475248  47.52475248  47.52475248  48.60486049]
+predict_hr_peak_all:[ 82.08820882  99.909991    72.36723672  73.44734473  73.44734473
+  77.76777678  66.96669667  73.44734473  76.68766877  73.98739874
+  70.2070207   69.12691269  69.6669667   78.84788479  71.82718272
+  70.74707471  73.98739874  70.2070207   53.46534653  56.70567057
+  81.54815482  56.16561656  56.16561656  57.78577858  58.32583258
+  66.42664266  69.12691269  70.74707471  65.88658866  64.26642664
+  90.1890189   84.78847885  75.60756076  88.02880288  68.58685869
+  72.90729073  64.26642664  69.12691269  72.36723672  67.50675068
+  68.04680468 125.29252925  82.62826283  80.4680468   75.06750675
+ 131.77317732 131.23312331  46.44464446  59.9459946   50.2250225
+  51.84518452  51.84518452  54.00540054  89.6489649   52.38523852
+  47.52475248  47.52475248  47.52475248  48.60486049]
+SNR_all:[ 17.51573956  -3.58703265  14.42150436  17.9626585   15.00678472
+  20.49963037  16.77629727  10.26769245  19.39086992  13.22123791
+  17.9468377   17.97024128  12.76320554   2.99099915   7.74986968
+  13.32977761  15.28279525  13.40773877  10.00974742  21.99060278
+  -6.87290012  -4.59446921  21.6136489   18.26726685  15.24833365
+   4.29223625  16.26853892   8.81988483   9.97080576  11.14367666
+   5.97151611 -19.18860524 -16.77793984 -23.69339096 -20.37395241
+ -11.09333646  21.87816822  14.65443109  18.57374124  22.73923067
+  23.6564999   10.55167011 -18.36975605 -15.82451428 -15.02925426
+   2.87885887   3.63065564  24.53689664  11.52600716  15.41985821
+   1.36765412   3.93668323   9.42268416   7.10208821   4.42100992
+  15.88819929   2.01205429  17.74889271  20.46353488]
+num_test_samples:59
+FFT MAE (FFT Label): 6.913241697051061 +/- 1.89917919524399
+FFT RMSE (FFT Label): 16.177498099415207 +/- 84.35239014718722
+FFT MAPE (FFT Label): 10.827451190183377 +/- 3.0232704874983782
+FFT Pearson (FFT Label): 0.71446112225708 +/- 0.09267423654394298
+FFT SNR (FFT Label): 8.255996698799535 +/- 1.619989082834271 (dB)
+Saved signal quality waveforms:  runs/SSMamba_20260820_163339/signal_quality/waveforms.pt
+Saving outputs to: runs/SSMamba_20260820_163339/outputs/MMPD_PURE_SSMamba_Epoch22_PURE_outputs.pickle
+Saved GT and PD:  runs/SSMamba_20260820_163339/gt_pd/gt_pd.pt
